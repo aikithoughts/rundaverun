@@ -2,7 +2,6 @@
 
 import { useEffect } from 'react'
 import { MapContainer, TileLayer, Polyline, CircleMarker, Tooltip, useMap } from 'react-leaflet'
-import { ICheckIn } from '@/types/race'
 import { CHECKPOINTS } from '@/data/checkpoints'
 import 'leaflet/dist/leaflet.css'
 
@@ -153,12 +152,16 @@ const ROUTE_COORDS: [number, number][] = [
   ...OUTBOUND_COORDS.slice(0, -1).reverse(),
 ]
 
+interface CheckInRef {
+  checkpointId: string
+}
+
 interface Props {
-  checkIns: ICheckIn[]
+  checkIns: CheckInRef[]
   minimal?: boolean
 }
 
-function MapController({ checkIns }: { checkIns: ICheckIn[] }) {
+function MapController({ checkIns }: { checkIns: CheckInRef[] }) {
   const map = useMap()
 
   useEffect(() => {

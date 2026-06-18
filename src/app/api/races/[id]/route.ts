@@ -1,12 +1,9 @@
 import { NextRequest, NextResponse } from 'next/server'
 import { connectToDatabase } from '@/lib/mongodb'
+import { verifyPin } from '@/lib/auth'
 import { Race } from '@/models/Race'
 import { CheckIn } from '@/models/CheckIn'
 import { StatusUpdate } from '@/models/StatusUpdate'
-
-function verifyPin(req: NextRequest) {
-  return req.headers.get('x-runner-pin') === process.env.RUNNER_PIN
-}
 
 // PATCH — activate a race (deactivates all others)
 export async function PATCH(req: NextRequest, { params }: { params: Promise<{ id: string }> }) {

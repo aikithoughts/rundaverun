@@ -432,7 +432,7 @@ export default function RunnerView() {
       )}
 
       <div className="h-48">
-        <RaceMap checkIns={lastCheckIn ? [{ checkpointId: lastCheckIn } as never] : []} minimal />
+        <RaceMap checkIns={lastCheckIn ? [{ checkpointId: lastCheckIn }] : []} minimal />
       </div>
 
       <div className="flex border-b border-gray-800">

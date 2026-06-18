@@ -1,17 +1,9 @@
 import { NextRequest, NextResponse } from 'next/server'
 import { connectToDatabase } from '@/lib/mongodb'
+import { verifyPin } from '@/lib/auth'
+import { getActiveRace } from '@/lib/race'
 import { CheckIn } from '@/models/CheckIn'
-import { Race } from '@/models/Race'
 import { CHECKPOINTS } from '@/data/checkpoints'
-
-function verifyPin(req: NextRequest) {
-  const pin = req.headers.get('x-runner-pin')
-  return pin === process.env.RUNNER_PIN
-}
-
-async function getActiveRace() {
-  return Race.findOne({ status: 'active' }).sort({ startedAt: -1 })
-}
 
 export async function POST(req: NextRequest) {
   if (!verifyPin(req)) {

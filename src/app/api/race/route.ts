@@ -1,10 +1,7 @@
 import { NextRequest, NextResponse } from 'next/server'
 import { connectToDatabase } from '@/lib/mongodb'
+import { verifyPin } from '@/lib/auth'
 import { Race } from '@/models/Race'
-
-function verifyPin(req: NextRequest) {
-  return req.headers.get('x-runner-pin') === process.env.RUNNER_PIN
-}
 
 // GET active race — used by supporter view poller and runner view on load
 export async function GET() {
