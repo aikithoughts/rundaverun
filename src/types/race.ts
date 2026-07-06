@@ -20,11 +20,13 @@ export interface IStatusUpdate {
   timestamp: string | Date
 }
 
+export type RaceStatus = 'active' | 'inactive'
+
 export interface IRace {
   _id: string
   name: string
   startedAt: string | Date
-  status: 'active' | 'inactive'
+  status: RaceStatus
 }
 
 export type StatusType =

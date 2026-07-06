@@ -37,14 +37,6 @@ export async function POST(req: NextRequest) {
   return NextResponse.json(checkIn, { status: 201 })
 }
 
-export async function GET() {
-  await connectToDatabase()
-  const race = await getActiveRace()
-  if (!race) return NextResponse.json([])
-  const checkIns = await CheckIn.find({ raceId: race._id }).sort({ timestamp: -1 })
-  return NextResponse.json(checkIns)
-}
-
 export async function DELETE(req: NextRequest) {
   if (!verifyPin(req)) {
     return NextResponse.json({ error: 'Unauthorized' }, { status: 401 })

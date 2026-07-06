@@ -12,6 +12,7 @@ export default function SupporterView() {
   const [checkIns, setCheckIns] = useState<ICheckIn[]>([])
   const [statusUpdates, setStatusUpdates] = useState<IStatusUpdate[]>([])
   const [lastFetch, setLastFetch] = useState<Date | null>(null)
+  const [isActive, setIsActive] = useState(true)
 
   async function fetchData() {
     try {
@@ -21,6 +22,7 @@ export default function SupporterView() {
       setCheckIns(data.checkIns)
       setStatusUpdates(data.statusUpdates)
       setLastFetch(new Date())
+      setIsActive(data.race?.status === 'active')
     } catch {
       // silently retry on next interval
     }
@@ -28,9 +30,10 @@ export default function SupporterView() {
 
   useEffect(() => {
     fetchData()
-    const interval = setInterval(fetchData, 15000)
+    // Poll frequently during an active race, slowly otherwise
+    const interval = setInterval(fetchData, isActive ? 15000 : 60000)
     return () => clearInterval(interval)
-  }, [])
+  }, [isActive])
 
   const latest = checkIns[0] ?? null
   const latestStatus = statusUpdates[0] ?? null
